@@ -22,3 +22,4 @@ updated: 2026-08-19T18:57:28Z
 - Added Stage 2 and Stage 3 implementation records.
 - Prepared the Stage 4 open-source publication checklist and release record.
 - Applied independent-review feedback so rent or buy must be explicitly selected before a search can run; reverified the full suite (10 tests), lint, and production build.
+- Published the verified MVP at `https://github.com/meghavispute157/ireland-home-finder` and recorded the release in Stage 4.
