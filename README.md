@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ireland Home Finder
 
-## Getting Started
+An open-source, agent-assisted home-search experience for Ireland. It helps people express their needs in plain language through a guided conversation, then returns transparent, deterministic recommendations.
 
-First, run the development server:
+> **Status:** MVP — the included homes are fictional demo listings. This project does not access live property inventory.
+
+## What it does
+
+- Collects the required search criteria before showing results: rent/buy, city, starting date, and budget.
+- Uses the right budget meaning for each search: maximum **monthly rent** for rentals and maximum **purchase budget** for purchases.
+- Supports optional bedroom, pet-friendly, and furnished preferences.
+- Filters hard requirements with TypeScript code, ranks matching homes, and explains matches and compromises.
+- Shows original source attribution for every result.
+
+## Why agent-assisted?
+
+The MVP has a guided “search agent” experience, but intentionally makes no external decisions or submissions. Future integrations can add approved listing providers, commute tools, saved searches, and notifications through the provider boundary in `src/lib/listings.ts`.
+
+The language model should orchestrate the conversation and explain results; deterministic code remains responsible for filtering budgets, availability, and other hard constraints.
+
+## Run locally
+
+Requirements: Node.js 22 or later.
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Quality checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm test -- --run
+npm run build
+```
 
-## Learn More
+## Architecture
 
-To learn more about Next.js, take a look at the following resources:
+```text
+Browser UI (Next.js + React)
+  → guided questionnaire
+  → deterministic recommendation engine
+  → fictional demo listing provider
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `src/components/` contains the accessible interview and recommendation UI.
+- `src/lib/search.ts` applies the hard filters (housing type, city, start date, and budget) and produces transparent reasons/trade-offs.
+- `src/lib/listings.ts` is the demo provider boundary to replace with a permitted live data integration later.
+- `docs/` records the product scope, decisions, each completed implementation stage, verification evidence, and publication history.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Data and safety policy
 
-## Deploy on Vercel
+- Do not scrape or republish listing data unless the provider explicitly permits it.
+- Add real data only through licensed APIs or approved partner feeds.
+- Never send viewing messages, submit rental applications, share personal data, or place offers without an explicit user confirmation step.
+- Demo data is fictional and must not be treated as real availability.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Roadmap
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Replace demo data with an approved listing provider adapter.
+2. Add map and commute-time tools.
+3. Add saved searches and opt-in notifications.
+4. Add conversational LLM orchestration with citation and confirmation gates.
+
+## Contributing
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md). This repository is released under the [MIT License](./LICENSE).
