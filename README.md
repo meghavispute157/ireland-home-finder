@@ -20,14 +20,20 @@ The language model should orchestrate the conversation and explain results; dete
 
 ## Run locally
 
-Requirements: Node.js 22 or later.
+Requirements: Git and Node.js 22 or later.
+
+Clone the repository, install its exact dependencies, and start the development server:
 
 ```bash
+git clone https://github.com/meghavispute157/ireland-home-finder.git
+cd ireland-home-finder
 npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Then open [http://localhost:3000](http://localhost:3000) in your browser.
+
+> You only need to clone the repository to run or modify the project on your own computer. Once a public deployment is configured, visitors will be able to use the app directly in a browser without cloning anything.
 
 ## Quality checks
 
